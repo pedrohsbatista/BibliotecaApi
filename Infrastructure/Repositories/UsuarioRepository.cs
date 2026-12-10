@@ -30,4 +30,10 @@ public class UsuarioRepository
             return result;
         }
     }
+
+    public async Task<UsuarioEntity?> GetByCpf(string cpf)
+    {        
+        const string sql = "SELECT id, nome, cpf, email FROM usuarios WHERE cpf = @Cpf";
+        return await _session.Connection.QueryFirstOrDefaultAsync<UsuarioEntity>(sql, new { Cpf = cpf });
+    }
 }

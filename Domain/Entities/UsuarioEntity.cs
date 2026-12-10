@@ -1,4 +1,6 @@
-﻿namespace BibliotecaApi.Domain.Entities;
+﻿using BibliotecaApi.Domain.Extensions;
+
+namespace BibliotecaApi.Domain.Entities;
 
 public class UsuarioEntity
 {
@@ -9,6 +11,8 @@ public class UsuarioEntity
 
     public void Cadastrar(string nome, string cpf, string email)
     {
+        cpf = cpf.RemoverMascara().Trim();
+
         if (string.IsNullOrWhiteSpace(nome))
             throw new Exception("O nome do usuário é obrigatório.");
 
@@ -19,7 +23,7 @@ public class UsuarioEntity
             throw new Exception("CPF deve conter 11 dígitos.");
 
         Nome = nome.Trim();
-        CPF = cpf.Trim();
+        CPF = cpf;
         Email = email?.Trim();
     }
 }
