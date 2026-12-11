@@ -40,4 +40,9 @@ public class LivroRepository
         await _session.Connection.ExecuteAsync(sql, new { id = idLivro });
     }
 
+    public async Task<bool?> GetStatus(int id)
+    {        
+        const string sql = "SELECT disponivel FROM livros WHERE id = @Id";
+        return await _session.Connection.QueryFirstOrDefaultAsync<bool?>(sql, new { Id = id });
+    }
 }

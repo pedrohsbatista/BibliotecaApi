@@ -16,6 +16,14 @@ public class CadastrarEmprestimoUC
             var emprestimo = new EmprestimoEntity();
             emprestimo.Cadastrar(input.IdUsuario, input.IdLivro, input.DataPrevistaDevolucao);
 
+            var disponivel = await _livroRepository.GetStatus(emprestimo.IdLivro);
+
+            if (!disponivel.HasValue)
+                throw new Exception("Livro não encontrado.");
+
+            if (!disponivel.Value)
+                throw new Exception("Este livro já está emprestado e ainda não foi devolvido.");
+
             int idEmprestimo = await _emprestimoRepository.Cadastrar(emprestimo);
 
             // Marca o livro como indisponível
@@ -23,9 +31,9 @@ public class CadastrarEmprestimoUC
 
             return idEmprestimo;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            throw new Exception("Erro ao cadastrar empréstimo: " + ex.Message);
+            throw;
         }
     }
 }
