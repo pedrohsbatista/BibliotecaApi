@@ -36,4 +36,10 @@ public class UsuarioRepository
         const string sql = "SELECT id, nome, cpf, email FROM usuarios WHERE cpf = @Cpf";
         return await _session.Connection.QueryFirstOrDefaultAsync<UsuarioEntity>(sql, new { Cpf = cpf });
     }
+
+    public async Task UpdateEmprestimoEmAtraso(int id, bool emprestimoEmAtraso)
+    {        
+        const string sql = "UPDATE usuarios SET emprestimoematraso = @EmprestimoEmAtraso WHERE id = @Id";
+        await _session.Connection.ExecuteAsync(sql, new { EmprestimoEmAtraso = emprestimoEmAtraso, Id = id });
+    }
 }

@@ -73,4 +73,10 @@ public class EmprestimoRepository
         var sql = "SELECT id, id_usuario idUsuario, id_livro idLivro, data_emprestimo dataEmpretimo, data_prevista_devolucao dataPrevistaDevolucao, data_devolucao dataDevolucao FROM Emprestimos WHERE id = @id";
         return await _session.Connection.QueryFirstOrDefaultAsync<EmprestimoEntity>(sql, new { id });
     }
+
+    public async Task<bool> GetUsuarioComLivroEmAtraso(int usuarioId)
+    {        
+        const string sql = "SELECT EXISTS(SELECT 1 FROM emprestimos WHERE date(data_prevista_devolucao) < date('now', 'localtime') AND data_devolucao IS NULL AND id_usuario = @IdUsuario)";
+        return await _session.Connection.QueryFirstAsync<bool>(sql, new { IdUsuario = usuarioId});
+    }
 }

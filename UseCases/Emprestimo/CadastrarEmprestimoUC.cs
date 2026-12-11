@@ -8,6 +8,7 @@ public class CadastrarEmprestimoUC
 {
     private readonly EmprestimoRepository _emprestimoRepository = new EmprestimoRepository();
     private readonly LivroRepository _livroRepository = new LivroRepository();
+    private readonly UsuarioRepository _usuarioRepository = new UsuarioRepository();
 
     public async Task<int> Execute(CadastrarEmprestimoInputDTO input)
     {
@@ -23,6 +24,13 @@ public class CadastrarEmprestimoUC
 
             if (!disponivel.Value)
                 throw new Exception("Este livro já está emprestado e ainda não foi devolvido.");
+
+            var emprestimoEmAtraso = await _emprestimoRepository.GetUsuarioComLivroEmAtraso(emprestimo.IdUsuario);
+
+            await _usuarioRepository.UpdateEmprestimoEmAtraso(emprestimo.IdUsuario, emprestimoEmAtraso);
+
+            if (emprestimoEmAtraso)            
+                throw new Exception("Usuário com empréstimo em atraso não pode realizar novo empréstimo.");            
 
             int idEmprestimo = await _emprestimoRepository.Cadastrar(emprestimo);
 
