@@ -45,4 +45,10 @@ public class LivroRepository
         const string sql = "SELECT disponivel FROM livros WHERE id = @Id";
         return await _session.Connection.QueryFirstOrDefaultAsync<bool?>(sql, new { Id = id });
     }
+
+    public async Task<IEnumerable<LivroEntity>> GetAll()
+    {        
+        const string sql = "SELECT id, titulo, autor, isbn FROM livros";
+        return await _session.Connection.QueryAsync<LivroEntity>(sql);
+    }
 }

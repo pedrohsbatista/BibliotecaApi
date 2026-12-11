@@ -11,6 +11,7 @@ namespace BibliotecaApi.Application.Api.Controllers;
 public class LivroController : Controller
 {
     private readonly CadastrarLivroUC _cadastrarLivroUC = new CadastrarLivroUC();
+    private readonly ListarLivroUC _listarLivroUC = new ListarLivroUC();
 
  
     [HttpPost]
@@ -30,5 +31,23 @@ public class LivroController : Controller
             return BadRequest(ApiResponse<int>.Falha(ex.Message));
         }
 
+    }
+
+    [HttpGet]
+    [SwaggerOperation(Summary = "Lista todos os livros")]
+    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ApiResponse<IEnumerable<ListarLivroDTO>>))]
+    [SwaggerResponse(StatusCodes.Status400BadRequest)]
+    [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Listar()
+    {
+        try
+        {
+            var result = await _listarLivroUC.Execute();
+            return Ok(ApiResponse<IEnumerable<ListarLivroDTO>>.Ok(result));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ApiResponse<int>.Falha(ex.Message));
+        }
     }
 }
