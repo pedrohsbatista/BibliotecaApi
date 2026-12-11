@@ -31,9 +31,9 @@ public class EmprestimoEntity
         Valor = 5.00m; 
     }
 
-    public void RegistrarDevolucao()
+    public void RegistrarDevolucao(DateTime dataDevolucao)
     {
-        DataDevolucao = DateTime.Now;
+        DataDevolucao = dataDevolucao;
         Multa = CalcularMulta();
         Total = Valor + Multa;
     }
@@ -42,8 +42,12 @@ public class EmprestimoEntity
     {
         if (DataDevolucao == null)
             throw new Exception("Empréstimo ainda não devolvido.");
-        
-        TimeSpan atraso = DataDevolucao.Value - DataPrevistaDevolucao;
+
+        TimeSpan atraso = DataDevolucao.Value.Date - DataPrevistaDevolucao.Date;
+
+        if (atraso <= TimeSpan.Zero)
+            return 0;
+
         decimal valorMulta = (decimal)atraso.Days * 2.00m; // Exemplo: R$2,00 por dia de atraso
         return valorMulta;
         
