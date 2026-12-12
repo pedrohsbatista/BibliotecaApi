@@ -48,8 +48,11 @@ public class EmprestimoEntity
         if (atraso <= TimeSpan.Zero)
             return 0;
 
-        decimal valorMulta = (decimal)atraso.Days * 2.00m; // Exemplo: R$2,00 por dia de atraso
-        return valorMulta;
-        
+        if (atraso.Days <= 3)
+            return atraso.Days * 2.00m;
+
+        const decimal valorMaximoMulta = 50m;
+        var valorMulta = 3 * 2.00m + ((atraso.Days - 3) * 3.50m);
+        return valorMulta > valorMaximoMulta ? valorMaximoMulta : valorMulta;
     }
 }
