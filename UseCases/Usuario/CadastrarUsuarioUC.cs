@@ -13,7 +13,7 @@ public class CadastrarUsuarioUC
     {
         try
         {
-            _usuario.Cadastrar(input.Nome, input.CPF, input.Email);            
+            _usuario.Cadastrar(input.Nome, input.CPF, input.Email, input.Senha);            
 
             var usuarioDb = await _repository.GetByCpf(_usuario.CPF);
 

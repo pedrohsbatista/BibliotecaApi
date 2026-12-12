@@ -1,6 +1,7 @@
-﻿using BibliotecaApi.UseCases.Usuario;
+﻿using BibliotecaApi.Application.Api.Responses;
+using BibliotecaApi.UseCases.Usuario;
 using BibliotecaApi.UseCases.Usuario.DTO;
-using BibliotecaApi.Application.Api.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -13,6 +14,7 @@ public class UsuarioController : Controller
     private readonly CadastrarUsuarioUC _cadastrarUsuarioUC = new CadastrarUsuarioUC();
 
     [HttpPost]
+    [Authorize]
     [SwaggerOperation(Summary = "Cadastra um novo usuário retornando o seu respectivo Id")]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ApiResponse<int>))]
     [SwaggerResponse(StatusCodes.Status400BadRequest)]

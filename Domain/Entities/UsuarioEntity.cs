@@ -1,4 +1,5 @@
 ﻿using BibliotecaApi.Domain.Extensions;
+using BibliotecaApi.Infrastructure.Authentication;
 
 namespace BibliotecaApi.Domain.Entities;
 
@@ -8,8 +9,9 @@ public class UsuarioEntity
     public string Nome { get; private set; }
     public string CPF { get; private set; }
     public string Email { get; private set; }
+    public string Senha { get; private set; }
 
-    public void Cadastrar(string nome, string cpf, string email)
+    public void Cadastrar(string nome, string cpf, string email, string senha)
     {
         cpf = cpf.RemoverMascara().Trim();
 
@@ -22,8 +24,12 @@ public class UsuarioEntity
         if (cpf.Length != 11)
             throw new Exception("CPF deve conter 11 dígitos.");
 
+        if (string.IsNullOrWhiteSpace(senha))
+            throw new Exception("A senha é obrigatório.");
+
         Nome = nome.Trim();
         CPF = cpf;
-        Email = email?.Trim();
+        Email = email?.ToLower().Trim();
+        Senha = PasswordHasher.Hash(senha);
     }
 }
